@@ -1,0 +1,4 @@
+network:
+  policy_hidden_dims: [256, 256]
+  value_hidden_dims: [256, 256]
+entropy_coef: 0.0

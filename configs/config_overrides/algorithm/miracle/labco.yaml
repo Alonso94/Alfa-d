@@ -1,0 +1,13 @@
+network:
+  inverse_model_hidden_dims: [256]
+  policy_hidden_dims: [256]
+  action_decoder_hidden_dims: [256]
+  latent_action_dim: 256
+pre_training_transitions: 50000
+alpha: 0.1
+inverse_model_lr: 0.0003
+inverse_model_epochs_per_iter: 10
+weight_decay: 0.000001
+policy_lr: 0.001
+policy_epochs_per_iter: 10
+entropy_coef: 0.01

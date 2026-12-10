@@ -1,0 +1,42 @@
+profiles:
+  conservative:
+    modules:
+      - {name: policy_net, trainable: true}
+      - {name: value_net, trainable: true}
+      - {name: discriminator, trainable: true}
+    settings:
+      collection_steps: 480
+      discriminator_epochs: 1
+      discriminator_batch_size: 64
+      value_epochs: 5
+      policy_epochs: 5
+      value_batch_size: 64
+      policy_batch_size: 64
+      max_grad_norm: 1.0
+      joint_update: false
+      use_lr_scheduler: false
+      auto_entropy_tuning: false
+      alpha: 0.001
+      alpha_optimizer: null
+      disc_scheduler: null
+      value_scheduler: null
+      policy_scheduler: null
+    optimizers:
+      policy_optimizer:
+        type: Adam
+        groups:
+          - {modules: [policy_net], lr: 5.0e-5}
+      value_optimizer:
+        type: Adam
+        groups:
+          - {modules: [value_net], lr: 1.0e-4}
+      disc_optimizer:
+        type: Adam
+        groups:
+          - {modules: [discriminator], lr: 3.0e-5}
+
+  full:
+    modules:
+      - {name: policy_net, trainable: true}
+      - {name: value_net, trainable: true}
+      - {name: discriminator, trainable: true}

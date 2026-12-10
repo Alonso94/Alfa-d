@@ -1,0 +1,138 @@
+protocol_name: miracle_paper
+env_protocol: configs/benchmark/env_protocol.yaml
+seed_values: [0, 10, 20, 30, 40]
+default_encoder: attention_conditioning
+
+# Core vs stress split for the MIRACLE headline aggregates. The benchmark still
+# RUNS every task in the stage `tasks:` lists, but only `core_tasks` feed the
+# "Overall" AUC / "Rank" / robustness columns in the MIRACLE table. `stress_tasks`
+# (MakeLine) are reported as a separate, clearly-labelled stress column and do NOT
+# contribute to any headline aggregate. The collector reads this block; if it is
+# absent it falls back to a constant in scripts/collect_paper_results.py.
+task_roles:
+  core_tasks: [MoveToRegion, FixColour, MoveToCorner]
+  stress_tasks: [MakeLine]
+
+# Reference (reward-using) algorithms: the feasibility upper bound, shown as
+# PPO*/LAPO* in figures/tables. dense_reward and reward_mode are DERIVED from
+# this list per job (reference -> dense reward; IfO algorithms -> reward-free),
+# not set per stage.
+reference_algorithms: [PPO, LAPO]
+
+# Encoder x algorithm interaction (the decision-critical MIRACLE lesson). The
+# multi-entity attention encoder shares ONE readout across the agent, but the
+# representation an algorithm needs is family-specific:
+#   * Inverse-dynamics methods (LABCO, LAPO) need a STATE-PRESERVING readout
+#     so the (s, s') delta -> action is recoverable -> additive `attention_sum`.
+#   * Discriminator / occupancy methods (GAIFO, DIFO, SMODICE, OSMODICE, DILO)
+#     need a task-discriminative pooled summary -> CLS `attention_conditioning`.
+# This map remaps the per-job encoder by algorithm, but ONLY when the stage's base
+# encoder is `attention_conditioning`. Single-entity D4RL is roughly indifferent to
+# the readout, so applying it there is harmless and keeps each method on one encoder
+# across suites.
+encoder_by_algorithm:
+  LABCO: attention_sum
+  LAPO: attention_sum
+
+stages:
+  miracle_feasibility:
+    order: 1
+    enabled: true
+    suite: miracle
+    stage: feasibility
+    mode: single
+    algorithms: [PPO, LAPO]
+    tasks: [MoveToRegion, FixColour, MoveToCorner, MakeLine]
+    robots: [discrete, continuous, panda]
+    variants: [Demo, TestJitter]
+    feasibility_threshold: 0.60
+
+  gym_diagnostics:
+    order: 2
+    enabled: true
+    suite: gym
+    stage: gym_diagnostic
+    mode: single
+    envs: [pendulum]
+    algorithms: [PPO, LAPO, LABCO, GAIFO, DIFO, IQLearn, LSIQ, SMODICE, OSMODICE, DILO]
+    encoder: direct_conditioning
+
+  d4rl_diagnostics:
+    order: 3
+    enabled: true
+    suite: d4rl
+    stage: d4rl_diagnostic
+    mode: single
+    envs: [pointmaze-full, pointmaze-partial, antmaze-transfer]
+    algorithms: [PPO, LAPO, LABCO, GAIFO, DIFO, IQLearn, LSIQ, SMODICE, OSMODICE, DILO]
+    encoder: attention_conditioning
+
+
+  # The three reward-free methods evaluated on MIRACLE: LABCO / SMODICE / GAIFO are
+  # (a) the strongest reward-free methods on the D4RL diagnostic, and (b) the
+  # canonical representatives of the three algorithm families -- action labelling,
+  # occupancy matching, and adversarial state-matching -- that the other diagnostic
+  # methods extend (LS-IQ and IQ-Learn from inverse models, DIFO from GAIFO, OSMODICE
+  # and DILO from SMODICE).
+  miracle_ifo:
+    order: 5
+    enabled: true
+    suite: miracle
+    stage: ifo
+    mode: single
+    algorithms: [LABCO, SMODICE, GAIFO]
+    tasks: [MoveToRegion, FixColour, MoveToCorner, MakeLine]
+    robots: [discrete, continuous, panda]
+    variants: [Demo, TestJitter]
+    encoder: attention_conditioning
+
+  # Shared-policy regimes: the 5 main methods trained on several cells at once. The env
+  # draws one (task, robot) per training reset (BaseAgent._reset_options keeps every
+  # sub-env on one task so episodes stay length-synchronised). Results land under
+  # benchmark_results/miracle/<mode>/..., one curve per (robot, task) cell, so the
+  # single-regime grid/dose-response collectors read them unchanged.
+  # budget_rule: "protocol" = default x mode_multipliers (env_protocol.yaml);
+  # "sum_single" = sum of the covered cells' single-regime budgets.
+  miracle_multi_task:
+    order: 8
+    enabled: true
+    suite: miracle
+    stage: multi_task
+    mode: multi_task
+    budget_rule: protocol
+    algorithms: [PPO, LAPO, LABCO, SMODICE, GAIFO]
+    tasks: [MoveToRegion, FixColour, MoveToCorner, MakeLine]
+    robots: [discrete, continuous, panda]
+    variants: [Demo, TestJitter]
+    encoder: attention_conditioning
+
+  miracle_multi_embodiment:
+    order: 9
+    enabled: true
+    suite: miracle
+    stage: multi_embodiment
+    mode: multi_embodiment
+    budget_rule: protocol
+    algorithms: [PPO, LAPO, LABCO, SMODICE, GAIFO]
+    tasks: [MoveToRegion, FixColour, MoveToCorner, MakeLine]
+    robots: [discrete, continuous, panda]
+    variants: [Demo, TestJitter]
+    encoder: attention_conditioning
+
+  miracle_full:
+    order: 10
+    enabled: true
+    suite: miracle
+    stage: full
+    mode: full
+    budget_rule: protocol
+    algorithms: [PPO, LAPO, LABCO, SMODICE, GAIFO]
+    tasks: [MoveToRegion, FixColour, MoveToCorner, MakeLine]
+    robots: [discrete, continuous, panda]
+    variants: [Demo, TestJitter]
+    encoder: attention_conditioning
+
+
+outputs:
+  jobs_dir: artifacts/jobs/miracle_paper
+  results_dir: artifacts/results/miracle_paper

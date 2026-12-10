@@ -1,0 +1,14 @@
+gamma: 0.9
+# discriminator_update_freq is a PERIOD not a rate (main.py: `if i % freq == 0`), so
+# 1 trains it MORE often. DIFO's discriminator is losing (BCE rising toward the 0.693
+# equilibrium, agent_acc falling 0.77->0.56), unlike GAIFO's which is winning -- train
+# it harder to keep pace with the policy.
+discriminator_update_freq: 1
+discriminator_epochs_per_iter: 2
+critic_loss_coef: 1.0
+# entropy_coef=0.0 (round 4 arm A): see gaifo pointmaze-full override for the mechanism.
+# DIFO's entropy inflation (0.92->1.21) is a downstream symptom of the losing
+# discriminator flattening the advantage signal, not an independent problem, but
+# removing the entropy floor removes Mechanism A regardless of the discriminator fix.
+entropy_coef: 0.0
+rl_epochs_per_iter: 5

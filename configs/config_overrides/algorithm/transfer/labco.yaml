@@ -1,0 +1,25 @@
+profiles:
+  conservative:
+    modules:
+      - {name: inverse_model, trainable: false}
+      - {name: policy_net, trainable: false}
+      - {name: action_decoder, trainable: true}
+    settings:
+      collection_steps: 480
+      transfer_decoder_epochs: 5
+      transfer_decoder_batch_size: 64
+      entropy_coef: 0.001
+      max_grad_norm: 1.0
+      inverse_optimizer: null
+      policy_optimizer: null
+    optimizers:
+      action_decoder_optimizer:
+        type: Adam
+        groups:
+          - {modules: [action_decoder], lr: 3.0e-5}
+
+  full:
+    modules:
+      - {name: inverse_model, trainable: true}
+      - {name: policy_net, trainable: true}
+      - {name: action_decoder, trainable: true}

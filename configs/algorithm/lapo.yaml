@@ -1,0 +1,40 @@
+name: "lapo"
+
+network:
+  idm_hidden_dims: [64]
+  wm_hidden_dims: [64]
+  wm_residual_blocks: 2
+  policy_hidden_dims: [64]
+  action_decoder_hidden_dims: [64]
+  value_hidden_dims: [64]
+  latent_action_dim: 128
+  activation: "relu"
+  vq_config:
+    num_codebooks: 2
+    num_embs: 64
+    emb_dim: 16
+    num_discrete_latents: 4
+    commitment_cost: 0.05
+    ema_decay: 0.999
+
+idm_lr: 0.0002
+idm_batch_size: 128
+idm_epochs: 100
+policy_lr: 0.0002
+policy_batch_size: 128
+policy_epochs: 1000
+collection_steps: 2048
+action_decoder_epochs: 5
+action_decoder_batch_size: 64
+rl_lr: 0.0003
+rl_epochs_per_iter: 10
+rl_batch_size: 64
+vq_reward_scale: 10
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+critic_loss_coef: 0.5
+value_clip: false
+entropy_coef: 0.01
+max_grad_norm: 0.6
+weight_decay: 0.00001

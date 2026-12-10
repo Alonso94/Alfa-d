@@ -1,0 +1,23 @@
+profiles:
+  conservative:
+    modules:
+      - {name: policy_net, trainable: true}
+      - {name: value_net, trainable: true}
+    settings:
+      collection_steps: 500
+      rl_batch_size: 16
+      rl_epochs_per_iter: 5
+      clip_range: 0.1
+      entropy_coef: 0.001
+      max_grad_norm: 1.0
+    optimizers:
+      optimizer:
+        type: Adam
+        groups:
+          - {modules: [policy_net], lr: 5.0e-5, name: actor}
+          - {modules: [value_net], lr: 1.0e-4, name: critic}
+
+  full:
+    modules:
+      - {name: policy_net, trainable: true}
+      - {name: value_net, trainable: true}

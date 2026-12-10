@@ -1,0 +1,35 @@
+name: "iqlearn"
+description: "Inverse Q-Learning (Garg et al., 2021)"
+
+network:
+  q_hidden_dims: [64]
+  policy_hidden_dims: [64]
+  idm_hidden_dims: [64]
+  activation: "relu"
+  action_scale: 1.0
+  action_bias: 0.0
+  param_std: false
+
+idm_init: true
+idm_init_steps: 10000
+idm_init_epochs: 10
+idm_batch_size: 64
+idm_lr: 0.0003
+entropy_coef: 0.1
+warmup_steps: 0
+batch_size: 256
+replay_buffer_size: 1000000
+policy_lr: 0.00003
+q_lr: 0.0003
+alpha_lr: 0.001
+target_update_interval: 2
+policy_update_interval: 1
+gamma: 0.99
+tau: 0.005
+auto_entropy_tuning: true
+target_entropy: null
+alpha: 0.1
+max_grad_norm: 1.0
+weight_decay: 0.00000
+reward_scale: 1.0
+reg_mult: 0.5

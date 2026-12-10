@@ -1,0 +1,45 @@
+# Example SLURM cluster profile for scripts/submit_paper_stage.py.
+# Copy this file, fill in your site's account/partition/GPU names, and pass it with
+# `--cluster_config configs/cluster/<name>.yaml`.
+#   gres:        e.g. gpu:<type>:1, or null for CPU-only nodes
+#   account:     null omits -A; set to your project account if your site requires it
+#   max_parallel: upper bound on concurrently running array tasks
+cluster_name: example
+
+sbatch:
+  account: null
+  gres: gpu:1
+  constraint: null
+  nodes: 1
+  ntasks: 1
+  cpus_per_task: 16
+  time: "12:00:00"
+  output: "slurm_output/%x/%A/output_%a.txt"
+  error: "slurm_output/%x/%A/error_%a.txt"
+
+array:
+  max_parallel: 90
+
+environment:
+  MUJOCO_GL: egl
+  PYOPENGL_PLATFORM: egl
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+
+stages:
+  miracle_feasibility:
+    time: "24:00:00"
+  d4rl_diagnostics:
+    time: "24:00:00"
+  miracle_ifo:
+    time: "24:00:00"
+  # Multi-cell regimes run as chained 24 h segments (submit_paper_stage.py --segments,
+  # run_job.py --resume_state). The offline eval array reuses these limits.
+  miracle_multi_task:
+    time: "24:00:00"
+  miracle_multi_embodiment:
+    time: "24:00:00"
+  miracle_full:
+    time: "24:00:00"

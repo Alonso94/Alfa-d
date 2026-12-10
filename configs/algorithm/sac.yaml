@@ -1,0 +1,30 @@
+# SAC (Soft Actor-Critic) Algorithm Configuration
+
+# General settings
+name: "sac"
+description: "Soft Actor-Critic with automatic entropy tuning"
+
+# Network parameters
+network:
+  policy_hidden_dims: [128]
+  q_hidden_dims: [128]
+  value_hidden_dims: [128]
+  activation: "relu"
+
+# Training parameters
+warmup_steps: 5000
+batch_size: 64
+replay_buffer_size: 100000
+policy_lr: 0.0003
+q_lr: 0.001
+alpha_lr: 0.001
+target_update_interval: 1
+policy_update_interval: 1
+gamma: 0.99
+tau: 0.005  # soft update coefficient for target networks
+auto_entropy_tuning: true
+target_entropy: null  # if 'null' it will be set to -action_dim if null
+alpha: 0.2  # Initial temperature parameter (used if auto_entropy_tuning is false)
+max_grad_norm: 1.0
+weight_decay: 0.000001
+reward_scale: 1.0

@@ -1,0 +1,95 @@
+# Evaluation cadence: the number of points along each learning curve is fixed by
+# `num_eval_points` and the spacing is DERIVED per job as
+# eval_interval = interaction_budget / num_eval_points (floored at
+# `min_eval_interval`). This keeps every curve at a constant, evenly-spaced point
+# count regardless of budget, so large-budget runs aren't over-sampled (clearer
+# plots) and waste fewer steps on evaluation (faster runs). `eval_interval` below
+# is only the fallback used when `num_eval_points` is unset. `num_evaluations` is
+# the number of evaluation episodes averaged per point (unchanged).
+gym:
+  interaction_budget:
+    default: 500000
+    tasks_multipliers:
+      pendulum: 1.0
+    mode_multipliers:
+      single: 1.0
+  num_eval_points: 50
+  min_eval_interval: 2000
+  eval_interval: 10000
+  num_evaluations: 10
+  eval_variant: ["default"]
+
+d4rl:
+  interaction_budget:
+    default: 1000000
+    tasks_multipliers:
+      pointmaze-full: 0.5
+      pointmaze-partial: 1.0
+      antmaze-transfer: 2.0
+    mode_multipliers:
+      single: 1.0
+  num_eval_points: 50
+  min_eval_interval: 2000
+  eval_interval: 10000
+  num_evaluations: 10
+  eval_variant: ["default"]
+
+miracle:
+  interaction_budget:
+    default: 1000000
+    tasks_multipliers:
+      MoveToRegion: 1.0
+      MoveToCorner: 2.0
+      FixColour: 2.0
+      FindDupe: 3.0
+      MatchRegions: 4.0
+      MakeLine: 4.0
+      ClusterShape: 4.0
+      ClusterColour: 4.0
+    mode_multipliers:
+      single: 1.0
+      multi_task: 4.0
+      multi_embodiment: 2.0
+      full: 10.0
+    # pointmass is the 2-DOF attractor-controlled sim-to-real proxy body. 0.2x matches
+    # the proxy's 200k training budget on MoveToRegion's 1.0x/1,000,000 base.
+    robot_multipliers:
+      pointmass: 0.2
+  num_eval_points: 50
+  min_eval_interval: 2000
+  eval_interval: 10000
+  num_evaluations: 10
+  eval_variant: ["Demo", "TestJitter"]
+
+real_world:
+  enabled: true
+  # Real-robot steps are expensive, so the online budget is kept small; it is
+  # still >= the on-policy algorithms' collection_steps (2048) so their LR
+  # schedulers are well-defined.
+  interaction_budget:
+    default: 10000
+    tasks_multipliers:
+      MoveToRegion: 1.0
+      MoveToCorner: 1.0
+      FixColour: 1.0
+      FindDupe: 1.0
+      MatchRegions: 1.0
+      MakeLine: 1.0
+      ClusterShape: 1.0
+      ClusterColour: 1.0
+    mode_multipliers:
+      single: 1.0
+  # Robot-time economy: evaluation rollouts cost real robot steps too, and they do
+  # NOT increment interaction_steps -- eval traffic is on top of the training budget.
+  # At the settings below (10000 / 1000 = 10 eval points x 10 episodes x the 50-step
+  # max_episode_steps) evaluation costs ~5000 robot steps, i.e. ~50% on top of the
+  # 10000-step budget. That cost is accepted deliberately: n=10 genuinely distinct
+  # physical resets per point is what makes the real-world number stronger than the
+  # sim one, and halving the episodes would halve exactly that.
+  # NOTE: `real_world` has no `num_eval_points`, so eval_interval is used as-is here
+  # rather than derived from the budget the way d4rl/miracle do it.
+  eval_interval: 1000
+  num_evaluations: 10
+  # Real-world scoring reuses the MIRACLE task variants (ENV_CONFIGS[task].variants).
+  eval_variant: ["Demo"]
+  agent: RealWorldAgent

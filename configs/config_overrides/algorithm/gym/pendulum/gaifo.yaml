@@ -1,0 +1,9 @@
+gamma: 0.9
+# Leave at 4 (not touched by round 4): GAIFO's discriminator here is WINNING
+# (BCE 0.25-0.34 vs the 0.693 equilibrium, agent_acc 0.96-0.99) -- training it more
+# often would make that worse, unlike DIFO's losing discriminator.
+discriminator_update_freq: 4
+discriminator_lr: 1.0e-04
+critic_loss_coef: 1.0
+# entropy_coef=0.0 (round 4 arm A) -- see gym/pendulum/ppo.yaml for the mechanism.
+entropy_coef: 0.0

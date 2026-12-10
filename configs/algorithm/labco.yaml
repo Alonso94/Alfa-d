@@ -1,0 +1,20 @@
+name: "bco"
+
+network:
+  inverse_model_hidden_dims: [64]
+  policy_hidden_dims: [64]
+  action_decoder_hidden_dims: [64]
+  latent_action_dim: 64
+  activation: "relu"
+
+pre_training_transitions: 50000
+alpha: 0.1
+inverse_model_lr: 0.001
+inverse_model_epochs_per_iter: 10
+inverse_model_batch_size: 128
+policy_lr: 0.0003
+policy_epochs_per_iter: 10
+policy_batch_size: 128
+entropy_coef: 0.1
+max_grad_norm: 1.0
+weight_decay: 0.000001

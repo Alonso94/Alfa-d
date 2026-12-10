@@ -1,0 +1,31 @@
+profiles:
+  conservative:
+    modules:
+      - {name: action_decoder, trainable: true}
+      - {name: inverse_model, trainable: false}
+      - {name: world_model, trainable: false}
+      - {name: latent_policy_net, trainable: false}
+      - {name: value_net, trainable: true}
+    settings:
+      collection_steps: 480
+      rl_batch_size: 64
+      rl_epochs_per_iter: 5
+      clip_range: 0.1
+      entropy_coef: 0.001
+      max_grad_norm: 1.0
+      inverse_optimizer: null
+      policy_optimizer: null
+    optimizers:
+      rl_optimizer:
+        type: Adam
+        groups:
+          - {modules: [action_decoder], lr: 5.0e-5, name: decoder}
+          - {modules: [value_net], lr: 1.0e-4, name: critic}
+
+  full:
+    modules:
+      - {name: inverse_model, trainable: true}
+      - {name: world_model, trainable: true}
+      - {name: latent_policy_net, trainable: true}
+      - {name: action_decoder, trainable: true}
+      - {name: value_net, trainable: true}

@@ -1,0 +1,30 @@
+name: "smodice"
+
+network:
+  discriminator_hidden_dims: [64]
+  policy_hidden_dims: [64]
+  value_hidden_dims: [64]
+  activation: "relu"
+  use_spectral_norm: true
+  init_log_std: -0.5
+
+collection_steps: 10000
+discriminator_epochs: 1
+discriminator_lr: 0.0003
+discriminator_batch_size: 128
+value_lr: 0.0003
+value_epochs: 40
+value_batch_size: 128
+policy_lr: 0.0003
+policy_epochs: 40
+policy_batch_size: 128
+gamma: 0.99
+gae_lambda: 0.95
+max_grad_norm: 1.0
+weight_decay: 0.00001
+use_lr_scheduler: true
+joint_update: true
+auto_entropy_tuning: false
+target_entropy: null
+alpha: 0.01
+alpha_lr: 0.0001

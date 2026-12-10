@@ -1,0 +1,9 @@
+gamma: 0.9
+critic_loss_coef: 1.0
+# entropy_coef=0.0 (round 4 arm A): log_std is a state-independent parameter, so
+# entropy_coef is the only constant-sign gradient on it -- it wins once the critic
+# converges (entropy/policy_std fell then rose late in round-2/3 training). SB3 and
+# the original PPO paper both default to 0.0 for continuous control.
+entropy_coef: 0.0
+rl_epochs_per_iter: 3
+rl_lr: 0.0001

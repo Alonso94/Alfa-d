@@ -1,0 +1,14 @@
+gamma: 0.99
+network:
+  discriminator_hidden_dims: [128]
+  policy_hidden_dims: [128]
+  value_hidden_dims: [128]
+value_lr: 0.0001
+value_epochs: 30
+policy_epochs: 30
+use_lr_scheduler: false
+joint_update: true
+auto_entropy_tuning: false
+target_entropy: null
+alpha: 0.03
+alpha_lr: 0.0001

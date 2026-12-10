@@ -1,0 +1,41 @@
+[project]
+name = "alfa-d"
+version = "0.1.0"
+description = "Agent-agnostic Learning from Action-less demonstrations"
+readme = "README.md"
+authors = [
+    { name = "Ali Younes" },
+    { name = "Vignesh Prasad" },
+    { name = "Davide Tateo" },
+    { name = "Georgia Chalvatzaki" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "miracle",
+    "pandas>=2.2.3",
+    "torch>=2.7.0",
+    "tqdm>=4.67.1",
+    "wandb>=0.19.10",
+    "minari[all]>=0.5.3",
+    "gymnasium-robotics",
+    "pygame>=2.6.1",
+]
+
+[project.optional-dependencies]
+# Real-world arena runs (scripts/run_realworld.py --arm/--camera). Inherit the
+# complete MIRACLE hardware/tooling extra, then add the ZED SDK wheel.
+realworld = [
+    "miracle[realworld]",
+    "pyzed @ https://download.stereolabs.com/zedsdk/5.5/whl/linux_x86_64/pyzed-5.5-cp310-cp310-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv.sources]
+miracle = { path = "../MIRACLE", editable = true }
+gymnasium-robotics = { git = "https://github.com/Farama-Foundation/Gymnasium-Robotics.git" }

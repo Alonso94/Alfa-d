@@ -1,0 +1,3 @@
+abbreviation: DC
+hidden_dim: 64
+output_dim: 64

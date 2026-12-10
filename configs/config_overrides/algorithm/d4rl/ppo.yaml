@@ -1,0 +1,9 @@
+gamma: 0.99
+network:
+  policy_hidden_dims:
+  - 128
+  - 128
+  value_hidden_dims:
+  - 128
+  - 128
+entropy_coef: 0.0

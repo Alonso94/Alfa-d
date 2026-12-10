@@ -1,0 +1,13 @@
+gamma: 0.99
+network:
+  policy_hidden_dims:
+  - 128
+  - 128
+  value_hidden_dims:
+  - 128
+  - 128
+  vq_config:
+    commitment_cost: 0.01
+critic_loss_coef: 1.0
+entropy_coef: 0.0
+policy_epochs: 500

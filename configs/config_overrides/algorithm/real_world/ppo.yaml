@@ -1,0 +1,10 @@
+network:
+  policy_hidden_dims: [64, 64]
+  value_hidden_dims: [64, 64]
+collection_steps: 500
+rl_lr: 0.0005
+rl_epochs_per_iter: 5
+rl_batch_size: 16
+entropy_coef: 0.005
+gamma: 0.97
+max_grad_norm: 1.0

@@ -1,0 +1,13 @@
+gamma: 0.99
+network:
+  policy_hidden_dims:
+  - 128
+  - 128
+  value_hidden_dims:
+  - 128
+  - 128
+pre_training_transitions: 10000
+inverse_model_lr: 1.0e-05
+inverse_model_epochs_per_iter: 5
+policy_epochs_per_iter: 3
+entropy_coef: 0.0

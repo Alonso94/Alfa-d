@@ -1,0 +1,13 @@
+gamma: 0.9
+value_lr: 1.0e-05
+value_epochs: 80
+# Round 4 arm B -- the pre-correction "historical regime" people remember working,
+# reproduced exactly by config now that C4 inits log_alpha=log(alpha) instead of
+# torch.zeros(1): auto_entropy_tuning=true + alpha=1.0 starts at high exploration and
+# anneals down, unlike the currently-frozen fixed alpha=1.0 (no tuning), which rails
+# the entropy clamp on low-w_ess runs (this algo on pendulum) and is a third regime
+# matching neither the historical one nor the naive alpha=0.01 fix. Gate on
+# value_policy/entropy being off both the clamp (log_std_max=2.0) and the collapse
+# floor before reading returns -- see docs/trl_paper_next_steps.md.
+auto_entropy_tuning: true
+alpha: 1.0

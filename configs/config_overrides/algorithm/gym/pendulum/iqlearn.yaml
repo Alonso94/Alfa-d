@@ -1,0 +1,5 @@
+gamma: 0.9
+reg_mult: 0.25
+q_lr: 0.001
+network:
+  action_scale: 2.0

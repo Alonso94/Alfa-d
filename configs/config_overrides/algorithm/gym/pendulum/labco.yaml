@@ -1,0 +1,8 @@
+gamma: 0.9
+pre_training_transitions: 5000
+policy_lr: 1.0e-04
+inverse_model_epochs_per_iter: 5
+# entropy_coef=0.0 (round 4 arm A): base config's entropy_coef: 0.1 is a 10x outlier
+# against every other PPO-core algorithm's 0.01 -- see gym/pendulum/ppo.yaml for the
+# broader mechanism.
+entropy_coef: 0.0

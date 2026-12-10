@@ -1,0 +1,6 @@
+num_layers:
+  mode_multipliers:
+    single: 2
+    multi_task: 3
+    multi_embodiment: 3
+    full: 4

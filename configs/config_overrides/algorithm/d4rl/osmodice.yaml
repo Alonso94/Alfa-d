@@ -1,0 +1,14 @@
+gamma: 0.99
+network:
+  policy_hidden_dims:
+  - 128
+  - 128
+  value_hidden_dims:
+  - 128
+  - 128
+value_lr: 0.00003
+lambda: 0.1
+eta: 0.5
+value_epochs: 30
+auto_entropy_tuning: true
+alpha: 1.0

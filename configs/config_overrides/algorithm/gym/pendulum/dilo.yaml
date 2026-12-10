@@ -1,0 +1,8 @@
+gamma: 0.9
+q_lr: 1.0e-04
+lambda: 0.5
+eta: 0.5
+# Round 4 arm B: auto_entropy_tuning=true + alpha=1.0 -- the historical regime,
+# see gym/pendulum/smodice.yaml for the full rationale.
+auto_entropy_tuning: true
+alpha: 1.0

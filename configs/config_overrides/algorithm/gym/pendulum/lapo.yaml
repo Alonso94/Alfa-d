@@ -1,0 +1,9 @@
+gamma: 0.9
+critic_loss_coef: 1.0
+# entropy_coef=0.0 (round 4 arm A) -- see gym/pendulum/ppo.yaml for the mechanism.
+entropy_coef: 0.0
+policy_epochs: 500
+rl_epochs_per_iter: 5
+network:
+  vq_config:
+    commitment_cost: 0.01

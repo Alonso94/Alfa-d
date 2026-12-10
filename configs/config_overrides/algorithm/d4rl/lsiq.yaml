@@ -1,0 +1,10 @@
+gamma: 0.99
+network:
+  policy_hidden_dims:
+  - 128
+  - 128
+  value_hidden_dims:
+  - 128
+  - 128
+reg_mult: 0.25
+q_lr: 0.0001

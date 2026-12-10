@@ -1,0 +1,7 @@
+network:
+  idm_hidden_dims: [256]
+  wm_hidden_dims: [256]
+  policy_hidden_dims: [256]
+  action_decoder_hidden_dims: [256]
+  value_hidden_dims: [256]
+entropy_coef: 0.0

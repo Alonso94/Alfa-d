@@ -1,0 +1,12 @@
+gamma: 0.99
+network:
+  discriminator_hidden_dims: [128]
+  policy_hidden_dims: [128]
+  value_hidden_dims: [128]
+discriminator_update_freq: 4
+discriminator_epochs_per_iter: 1
+discriminator_lr: 0.0001
+entropy_coef: 0.05
+rl_lr: 0.0003
+rl_epochs_per_iter: 10
+use_lr_scheduler: true
